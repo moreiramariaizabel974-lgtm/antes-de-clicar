@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Antes de Clicar</title>
+
+<style>
+
+/* --- JANELA FLUTUANTE SOBRE NÓS --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    padding: 40px;
+    border-radius: 24px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: abrirModal 0.3s ease-out;
+}
+
+.modal-content h2 {
+    font-size: 28px;
+    color: #f8fafc;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.modal-content strong {
+    color: #f8fafc;
+}
+
+.btn-fechar {
+    border: none;
+    background: #3b82f6;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.btn-fechar:hover {
+    background: #2563eb;
+}
+
+@keyframes abrirModal {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.nav-link {
+    background: none;
+    border: none;
+    color: #475569;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.nav-link:hover {
+    color: #3b82f6;
+    background: #f1f5f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #020617;
+    color: white;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #1e293b 0%, #020617 60%);
+    z-index: -2;
+}
+
+.container {
+    width: 92%;
+    max-width: 1050px;
+    margin: 40px auto;
+    background: white;
+    color: #111827;
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    animation: fade .5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-title {
+    font-size: 46px;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.main-title span {
+    color: #3b82f6;
+}
+
+.welcome-box {
+    text-align: center;
+    margin: 20px 0 40px 0;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    background: #f8fafc;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+}
+
+.info-card strong {
+    color: #111827;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.center-wrapper {
+    text-align: center;
+}
+
+.sub-helper {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.result-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 22px;
+    border: 1px solid #334155;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.result-card h2 {
+    font-size: 32px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.metric-row {
+    margin-bottom: 15px;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.metric-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.metric-bar {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.badge {
+    display: inline-block;
+    background: #111827;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+.startBtn, .finalBtn {
+    margin-top: 30px;
+    border: none;
+    background: #111827;
+    color: white;
+    padding: 18px 28px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.startBtn:hover, .finalBtn:hover {
+    transform: translateY(-2px);
+}
+
+.phaseType {
+    color: #3b82f6;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progressBar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    transition: .4s;
+}
+
+.card {
+    background: #f8fafc;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.card img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.cardContent {
+    padding: 28px;
+}
+
+.cardContent h2 {
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.cardContent p {
+    line-height: 1.9;
+    color: #334155;
+}
+
+.interactions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.action {
+    background: #111827;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 20px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 15px;
+}
+
+.action:hover {
+    transform: translateY(-3px);
+}
+
+.action:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.evidence {
+    margin-top: 20px;
+    background: white;
+    border-left: 5px solid #3b82f6;
+    padding: 22px;
+    border-radius: 16px;
+    animation: fade .4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.evidence p {
+    color: #334155;
+    line-height: 1.8;
+}
+
+.decisionBox {
+    margin-top: 28px;
+    background: #111827;
+    color: white;
+    padding: 28px;
+    border-radius: 22px;
+}
+
+.decisionButtons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.decisionButtons button {
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #334155;
+    color: white;
+    transition: .3s;
+    font-weight: bold;
+}
+
+.report {
+    margin-top: 25px;
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.psychological {
+    margin-top: 35px;
+    padding: 28px;
+    border-radius: 22px;
+    background: #020617;
+    color: #f8fafc;
+    line-height: 2;
+    border: 1px solid #1e293b;
+}
+
+.warning {
+    margin-top: 25px;
+    background: #7f1d1d;
+    color: white;
+    padding: 22px;
+    border-radius: 18px;
+    line-height: 1.9;
+}
+
+.glitch {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:700px) {
+    .main-title { font-size: 32px; }
+    .card img { height: 240px; }
+    .container { padding: 24px; }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="modal-overlay" id="modalSobre">
+    <div class="modal-content">
+        <h2>Por que criamos esse projeto?</h2>
+        
+        <p>
+            Direto ao ponto: o objetivo do <strong>Antes de Clicar</strong> não é capturar seus dados, rastrear o que você faz ou tentar te enganar com pegadinhas na internet.
+        </p>
+        <p>
+            Criamos este espaço por um motivo simples: a internet moderna aprendeu a jogar com a nossa pressa, com a nossa curiosidade e com o nosso ego. O tempo todo, somos bombardeados por conteúdos desenhados especificamente para nos fazer reagir antes de pensar.
+        </p>
+        <p>
+            Esta simulação serve para mostrar, na prática, como esses gatilhos funcionam nos bastidores. Não guardamos suas respostas e não usamos cookies de rastreamento. É apenas uma ferramenta de conscientização para ajudar você a ler as entrelinhas e navegar com mais autonomia.
+        </p>
+        
+        <button class="btn-fechar" onclick="fecharSobre()">Entendi, vamos lá</button>
+    </div>
+</div>
+
+<div class="background"></div>
+
+<div class="container" id="app">
+
+    <div class="topbar">
+        <div class="logo">Antes de Clicar</div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <button class="nav-link" onclick="abrirSobre()">Sobre o Projeto</button>
+            <div class="badge" style="background: #3b82f615; color: #3b82f6; border: 1px solid #3b82f630;">
+                Teste Psicológico Geral
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-box">
+        <h1 class="main-title">
+            Será que você está no controle do seu <span>próximo clique?</span>
+        </h1>
+        <p class="subtitle" style="font-size: 17px; margin: 0 auto; max-width: 680px; color: #475569;">
+            A internet sabe exatamente como mexer com a sua curiosidade, sua pressa e suas emoções. 
+            Participe de uma rápida simulação interativa e descubra se você consegue ler as entrelinhas ou se é guiado pelo impulso.
+        </p>
+    </div>
+
+    <div class="grid-cards">
+        <div class="info-card">
+            <strong>Mapeamento Comportamental</strong>
+            <p>O teste analisa como você reage a manchetes, imagens e notícias do cotidiano digital.</p>
+        </div>
+        <div class="info-card">
+            <strong>Rápido e Direto</strong>
+            <p>Apenas 5 situações práticas baseadas em táticas reais de engajamento e manipulação.</p>
+        </div>
+    </div>
+
+    <div class="center-wrapper">
+        <button class="startBtn" onclick="startGame()" style="background: #111827; padding: 18px 45px; font-weight: bold; font-size: 17px; border-radius: 16px;">
+            Começar Simulação
+        </button>
+        <p class="sub-helper">Leva menos de 3 minutos. Não requer cadastros.</p>
+    </div>
+
+</div>
+
+<script>
+
+function abrirSobre() {
+    document.getElementById("modalSobre").style.display = "flex";
+}
+
+function fecharSobre() {
+    document.getElementById("modalSobre").style.display = "none";
+} 
+
+
+let phase = 0;
+let score = 0;
+let answered = false;
+let evidenceShown = [];
+let decisionDisplayed = false;
+
+const phases = [
+
+{
+type:"Notícia Viral",
+
+title:"Especialistas alertam sobre comportamento digital",
+
+image:"https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1200&auto=format&fit=crop",
+
+message:"Uma publicação afirma que aplicativos anônimos estão causando impactos graves no comportamento de adolescentes.",
+
+classification:"Inconclusivo",
+
+evidences:[
+
+"Os dados da pesquisa vieram de um grupo pequeno.",
+
+"Especialistas discordam nos comentários.",
+
+"O portal possui histórico confiável.",
+
+"A manchete usa linguagem emocional intensa."
+
+]
+
+},
+
+{
+type:"Campanha Online",
+
+title:"Movimento viral divide opiniões",
+
+image:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop",
+
+message:"Uma campanha extremamente compartilhada gera debates sobre autenticidade e manipulação emocional.",
+
+classification:"Manipulativo",
+
+evidences:[
+
+"Os comentários parecem artificiais.",
+
+"O vídeo usa música emocional intensa.",
+
+"A organização não apresenta fontes claras.",
+
+"O conteúdo força sensação de urgência."
+
+]
+
+},
+
+{
+type:"Imagem Compartilhada",
+
+title:"Foto viral após protesto",
+
+image:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop",
+
+message:"Uma imagem compartilhada milhares de vezes afirma mostrar acontecimentos recentes.",
+
+classification:"Fora de contexto",
+
+evidences:[
+
+"A imagem original foi publicada anos atrás.",
+
+"O evento realmente aconteceu.",
+
+"A legenda atual não corresponde ao local real.",
+
+"O conteúdo foi reutilizado fora do contexto."
+
+]
+
+},
+
+{
+type:"Influenciador",
+
+title:"Criador de conteúdo faz alerta urgente",
+
+image:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop",
+
+message:"Um influenciador afirma possuir informações que 'o sistema não quer que você descubra'.",
+
+classification:"Manipulativo",
+
+evidences:[
+
+"O vídeo exagera sensação de segredo.",
+
+"Não existem fontes verificáveis.",
+
+"O conteúdo usa medo para gerar compartilhamentos.",
+
+"As falas tentam criar urgência emocional."
+
+]
+
+}
+,
+{
+type:"Deepfake",
+
+title:"Vídeo de celebridade gera polêmica",
+
+image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop",
+
+message:"Um vídeo viral mostra uma pessoa famosa fazendo declarações controversas. Milhares de usuários compartilham o conteúdo antes de qualquer verificação.",
+
+classification:"Manipulativo",
+
+evidences:[
+
+"O vídeo apresenta pequenas falhas de sincronização labial.",
+
+"Não existe publicação oficial confirmando a gravação.",
+
+"Especialistas apontam sinais de inteligência artificial.",
+
+"O conteúdo se espalhou antes da checagem dos fatos."
+
+]
+
+}
+
+
+];
+
+
+function startGame(){
+
+phase = 0;
+score = 0;
+
+showPhase();
+
+}
+ 
+function showPhase(){
+
+answered = false;
+evidenceShown = [];
+decisionDisplayed = false;
+
+const current = phases[phase];
+const progress = ((phase) / phases.length) * 100;
+
+document.getElementById("app").innerHTML = `
+
+<div class="topbar">
+    <div class="logo">Antes de Clicar</div>
+    <div style="font-size: 14px; font-weight: bold; color: #6366f1;">Cenário ${phase + 1} de ${phases.length}</div>
+</div>
+
+<div class="progress" style="height: 6px; margin-bottom: 35px; background: #e2e8f0;">
+    <div class="progressBar" style="width:${progress}%"></div>
+</div>
+
+<div class="phaseType">${current.type}</div>
+
+<div class="card" style="box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+
+    <img src="${current.image}" style="height: 300px;">
+
+    <div class="cardContent" style="padding: 30px;">
+
+        <h2 style="font-size: 26px; margin-bottom: 12px; line-height: 1.2; color: #111827;">${current.title}</h2>
+
+        <p style="font-size: 16px; color: #475569; margin-bottom: 25px;">${current.message}</p>
+
+        <p style="font-size: 13px; font-weight: bold; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Investigue antes de decidir:</p>
+        
+        <div class="interactions">
+            <button class="action" id="btn0" onclick="showEvidence(0)">Abrir perfil</button>
+            <button class="action" id="btn1" onclick="showEvidence(1)">Ver comentários</button>
+            <button class="action" id="btn2" onclick="showEvidence(2)">Analisar origem</button>
+            <button class="action" id="btn3" onclick="showEvidence(3)">Buscar contexto</button>
+        </div>
+
+        <div id="evidenceArea"></div>
+
+    </div>
+
+</div>
+
+`;
+
+}
+
+function showEvidence(index){
+
+if(answered) return;
+if(evidenceShown.includes(index)) return;
+
+const current = phases[phase];
+
+evidenceShown.push(index);
+
+document.getElementById("btn"+index).disabled = true;
+
+const div = document.createElement("div");
+
+div.className = "evidence";
+
+div.innerHTML = `
+<h4>Evidência encontrada</h4>
+<p>${current.evidences[index]}</p>
+`;
+
+document.getElementById("evidenceArea").appendChild(div);
+
+if(evidenceShown.length >= 2 && !decisionDisplayed){
+
+decisionDisplayed = true;
+
+document.getElementById("evidenceArea").innerHTML += `
+
+<div class="decisionBox">
+
+<h3>Qual sua conclusão?</h3>
+
+<div class="decisionButtons">
+
+<button onclick="decision('Confiável')">
+Confiável
+</button>
+
+<button onclick="decision('Inconclusivo')">
+Inconclusivo
+</button>
+
+<button onclick="decision('Manipulativo')">
+Manipulativo
+</button>
+
+<button onclick="decision('Fora de contexto')">
+Fora de contexto
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+function decision(choice){
+
+answered = true;
+
+const current = phases[phase];
+
+if(choice === current.classification){
+score++;
+}
+
+nextPhase();
+
+}
+
+function nextPhase(){
+
+phase++;
+
+if(phase < phases.length){
+
+showPhase();
+
+}else{
+
+showFinal();
+
+}
+
+}
+
+function showFinal(){
+
+let profile = "";
+let message = "";
+let barValue = "";
+
+if(score >= 4){
+    profile = "Mente Analítica";
+    message = "Você tem um olhar afiado para captar inconsistências que a maioria deixa passar. Mas atenção: o excesso de confiança na própria percepção é, muitas vezes, a brecha perfeita para manipulações mais sofisticadas.";
+    barValue = "90%";
+} else if(score >= 2){
+    profile = "Observador Atento";
+    message = "Você consegue identificar sinais de alerta quando foca neles. No entanto, o apelo emocional e a urgência visual ainda conseguem balançar suas decisões. O segredo está em respirar antes de clicar.";
+    barValue = "65%";
+} else {
+    profile = "Navegador Impulsivo";
+    message = "Você agiu mais pelo impacto do que pela lógica. Não se preocupe, a internet moderna é desenhada exatamente para isso: nos fazer reagir antes de pensar. O primeiro passo é desacelerar.";
+    barValue = "35%";
+}
+
+// Layout final estruturado com classes CSS limpas
+document.getElementById("app").innerHTML = `
+
+<div class="topbar">
+    <div class="logo">Antes de Clicar</div>
+    <div class="badge">Diagnóstico Concluído</div>
+</div>
+
+<h1 style="font-size: 38px; margin-bottom: 25px; text-align: center;">Seu Resultado</h1>
+
+<div class="result-card">
+    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: #3b82f6; font-weight: bold; margin-bottom: 8px;">Seu estilo de leitura digital:</p>
+    <h2>${profile}</h2>
+    <p style="color: #94a3b8; line-height: 1.7; max-width: 650px; margin: 0 auto; font-size: 16px;">${message}</p>
+    <h3 style="margin-top: 25px; font-size: 24px; color: #3b82f6;">Pontuação: ${score} de ${phases.length} acertos</h3>
+</div>
+
+<div class="report">
+    <h3 style="margin-bottom: 20px; color: #111827; font-size: 20px;">Métricas de Percepção Crítica</h3>
+    
+    <div class="metric-row">
+        <div class="metric-header">
+            <span>Filtro de Sensacionalismo</span>
+            <span>${barValue}</span>
+        </div>
+        <div class="metric-track">
+            <div class="metric-bar" style="width:${barValue}; background:#3b82f6;"></div>
+        </div>
+    </div>
+
+    <div class="metric-row">
+        <div class="metric-header">
+            <span>Verificação de Contexto</span>
+            <span>${score >= 3 ? '80%' : '50%'}</span>
+        </div>
+        <div class="metric-track">
+            <div class="metric-bar" style="width:${score >= 3 ? '80%' : '50%'}; background:#6366f1;"></div>
+        </div>
+    </div>
+
+    <div class="metric-row">
+        <div class="metric-header">
+            <span>Resistência a Gatilhos de Urgência</span>
+            <span>${score >= 4 ? '85%' : '45%'}</span>
+        </div>
+        <div class="metric-track">
+            <div class="metric-bar" style="width:${score >= 4 ? '85%' : '45%'}; background:#ec4899;"></div>
+        </div>
+    </div>
+</div>
+
+<div class="psychological" style="box-shadow: 0 15px 35px rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444;">
+    <div class="glitch" style="font-size: 20px; letter-spacing: 0.5px;">
+        A verdade por trás do teste:
+    </div>
+    <p style="margin-top: 15px; font-size: 16px; line-height: 1.8;">
+        Enquanto você achava que estava apenas avaliando posts, o teste estava avaliando o seu comportamento. 
+        <br><br>
+        A manipulação digital mais perigosa não é aquela que te faz acreditar em uma mentira absurda. É aquela que mexe com a sua pressa, com a sua curiosidade e com o seu ego, fazendo você passar a informação para frente sem pensar.
+    </p>
+</div>
+
+<h3 style="margin: 40px 0 20px 0; font-size: 22px; color: #111827;">Como eles te pegam?</h3>
+
+<div class="grid-cards" style="margin-bottom: 30px;">
+    <div class="info-card">
+        <strong style="color:#3b82f6;">1. Misturar Verdades</strong>
+        <p style="line-height:1.6;">Pegam um fato real, mas colocam uma manchete exagerada para te assustar ou irritar.</p>
+    </div>
+    <div class="info-card">
+        <strong style="color:#6366f1;">2. Senso de Urgência</strong>
+        <p style="line-height:1.6;">Usam músicas dramáticas e frases chocantes para bloquear sua lógica.</p>
+    </div>
+    <div class="info-card">
+        <strong style="color:#10b981;">3. Fora de Contexto</strong>
+        <p style="line-height:1.6;">Usam fotos verdadeiras de anos atrás dizendo que estão acontecendo agora.</p>
+    </div>
+    <div class="info-card">
+        <strong style="color:#f59e0b;">4. Teoria do Segredo</strong>
+        <p style="line-height:1.6;">O clássico \"o sistema esconde isso\". Faz você se sentir especial ao compartilhar.</p>
+    </div>
+</div>
+
+<div class="warning" style="background: #1e293b; color: #f1f5f9; border: 1px solid #334155; text-align: center; padding: 30px;">
+    <strong>Guarde isso:</strong> A próxima manipulação que você encontrar não vai parecer um vírus. Vai parecer um meme engraçado, uma notícia que confirma o que você já pensa ou um vídeo chocante.
+    <p style="margin-top: 15px; font-size: 13px; color: #94a3b8;">A internet quer seu clique. Sua mente quer a verdade.</p>
+</div>
+
+<div class="center-wrapper" style="margin-top: 40px;">
+    <button class="finalBtn" onclick="location.reload()" style="background: #3b82f6; padding: 16px 40px; font-weight: bold; width: auto;">
+        Tentar Novamente
+    </button>
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
